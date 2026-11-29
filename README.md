@@ -4,7 +4,7 @@ Traq is a PHP powered project manager, capable of tracking issues for multiple p
 
 ## Requirements
 
-- PHP 8.3+
+- PHP 8.4+
 - MariaDB _(or MySQL)_
 - Apache mod*rewrite *(or server configured to use `index.php` as the 404 page).\_
   - Rename `htaccess.txt` to `.htaccess` or find one that works on your server
