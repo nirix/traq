@@ -369,7 +369,7 @@ class User extends Model
      */
     public function generate_api_key()
     {
-        $this->api_key = sha1(microtime() . rand(0, 1000) . time() + rand(0, 1000) . $this->email . $this->id . $this->created_at);
+        $this->api_key = random_hash();
     }
 
     /**

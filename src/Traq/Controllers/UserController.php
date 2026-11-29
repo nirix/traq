@@ -148,8 +148,10 @@ class UserController extends AppController
         $user = new User($data);
 
         // Email validation
+        // Only a hash of the key is stored, the key itself is only in the email
         if (settings('email_validation')) {
-            $user->option('validation_key', sha1($user->username . $user->name . microtime() . rand(0, 1000)));
+            $validationKey = random_hash();
+            $user->option('validation_key', hash('sha256', $validationKey));
         }
 
         // Run plugin hooks
@@ -164,7 +166,7 @@ class UserController extends AppController
                     $user,
                     'email_validation',
                     [
-                        'link' => absolute_url("users/validate/" . $user->option('validation_key'))
+                        'link' => absolute_url("users/validate/" . $validationKey)
                     ]
                 );
 
@@ -185,9 +187,9 @@ class UserController extends AppController
     /**
      * Account validation.
      */
-    public function validate($key)
+    public function validate(string $key)
     {
-        $user = User::select()->where('options', '%"validation_key":"' . $key . '"%', 'LIKE')->exec()->fetch();
+        $user = $this->findUserByValidationKey($key);
 
         $validated = false;
         if ($user) {
@@ -197,6 +199,29 @@ class UserController extends AppController
         }
 
         return $this->render('users/login.phtml', ['validated' => $validated]);
+    }
+
+    /**
+     * Finds the user a validation key belongs to.
+     */
+    private function findUserByValidationKey(string $key): ?User
+    {
+        if ($key === '') {
+            return null;
+        }
+
+        $hash = hash('sha256', $key);
+
+        $user = User::select()
+            ->where('options', '%"validation_key":"' . $hash . '"%', 'LIKE')
+            ->exec()
+            ->fetch();
+
+        if (!$user || !is_string($user->option('validation_key')) || !hash_equals($user->option('validation_key'), $hash)) {
+            return null;
+        }
+
+        return $user;
     }
 
     /**
