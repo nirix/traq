@@ -50,19 +50,27 @@ class SearchController extends AppController
         $slug = $search['project'] ?? null;
         if (is_string($slug) && $slug !== '') {
             $project = $this->visibleProject($slug);
+
             if ($project === null) {
                 return $this->emptyResults();
             }
+
             $visibleIds = [(int) $project->id];
         }
 
         $inProjects = implode(',', $visibleIds);
         $term = "%{$query}%";
 
-        $tickets = Ticket::select()
-            ->where('summary', $term, 'LIKE')
-            ->custom_sql("AND `project_id` IN ({$inProjects})")
-            ->limit(25);
+        // Filter out tickets that the user doesn't have permission to view
+        $ticketProjectIds = array_map(fn(int $id) => (int) $id, array_filter($visibleIds, fn(int $id) => $this->user->permission($id, 'view_tickets')));
+        $tickets = [];
+        if (count($ticketProjectIds) > 0) {
+            $ticketProjectIdsSql = implode(',', $ticketProjectIds);
+            $tickets = Ticket::select()
+                ->where('summary', $term, 'LIKE')
+                ->custom_sql("AND `project_id` IN ({$ticketProjectIdsSql})")
+                ->limit(25);
+        }
 
         $milestones = Milestone::select()
             ->where('name', $term, 'LIKE')
