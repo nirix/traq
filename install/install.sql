@@ -1,6 +1,6 @@
 --
 -- Traq
--- Copyright (C) 2009-2025 Traq.io
+-- Copyright (C) 2009-2026 Traq.io
 --
 -- This file is part of Traq.
 --
@@ -26,13 +26,13 @@ CREATE TABLE `attachments` (
   `user_id` bigint(20) NOT NULL,
   `ticket_id` bigint(20) NOT NULL,
   `created_at` datetime NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `components` (
   `id` bigint(20) NOT NULL,
   `name` varchar(255) NOT NULL,
   `project_id` bigint(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `custom_fields` (
   `id` int(11) NOT NULL,
@@ -48,14 +48,14 @@ CREATE TABLE `custom_fields` (
   `is_required` tinyint(1) NOT NULL DEFAULT 0,
   `project_id` int(11) NOT NULL,
   `ticket_type_ids` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `custom_field_values` (
   `id` int(11) UNSIGNED NOT NULL,
   `custom_field_id` bigint(20) NOT NULL,
   `ticket_id` bigint(20) NOT NULL,
   `value` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `milestones` (
   `id` bigint(20) NOT NULL,
@@ -70,7 +70,7 @@ CREATE TABLE `milestones` (
   `is_locked` smallint(6) NOT NULL DEFAULT 0,
   `project_id` bigint(20) NOT NULL,
   `displayorder` bigint(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `permissions` (
   `id` int(11) UNSIGNED NOT NULL,
@@ -79,7 +79,7 @@ CREATE TABLE `permissions` (
   `type_id` bigint(20) NOT NULL DEFAULT 0,
   `action` varchar(255) NOT NULL DEFAULT '',
   `value` tinyint(1) NOT NULL DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 INSERT INTO `permissions` (`id`, `project_id`, `type`, `type_id`, `action`, `value`) VALUES
 (1, 0, 'usergroup', 0, 'view', 1),
@@ -194,7 +194,7 @@ CREATE TABLE `plugins` (
   `id` bigint(20) NOT NULL,
   `file` varchar(255) NOT NULL DEFAULT '',
   `enabled` tinyint(1) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 INSERT INTO `plugins` (`id`, `file`, `enabled`) VALUES
 (1, 'markdown', 1);
@@ -202,7 +202,7 @@ INSERT INTO `plugins` (`id`, `file`, `enabled`) VALUES
 CREATE TABLE `priorities` (
   `id` bigint(20) NOT NULL,
   `name` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 INSERT INTO `priorities` (`id`, `name`) VALUES
 (1, 'Highest'),
@@ -223,14 +223,14 @@ CREATE TABLE `projects` (
   `default_ticket_sorting` varchar(255) NOT NULL DEFAULT 'priority.asc',
   `displayorder` bigint(20) NOT NULL DEFAULT 0,
   `private_key` varchar(255) NOT NULL DEFAULT ''
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `project_roles` (
   `id` int(20) UNSIGNED NOT NULL,
   `name` varchar(255) DEFAULT NULL,
   `assignable` varchar(255) NOT NULL DEFAULT '1',
   `project_id` bigint(20) DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 INSERT INTO `project_roles` (`id`, `name`, `assignable`, `project_id`) VALUES
 (1, 'Manager', '1', 0),
@@ -240,7 +240,7 @@ INSERT INTO `project_roles` (`id`, `name`, `assignable`, `project_id`) VALUES
 CREATE TABLE `settings` (
   `setting` varchar(255) NOT NULL,
   `value` longtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 INSERT INTO `settings` (`setting`, `value`) VALUES
 ('allow_registration', '1'),
@@ -265,7 +265,7 @@ INSERT INTO `settings` (`setting`, `value`) VALUES
 CREATE TABLE `severities` (
   `id` bigint(20) NOT NULL,
   `name` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 INSERT INTO `severities` (`id`, `name`) VALUES
 (1, 'Blocker'),
@@ -280,7 +280,7 @@ CREATE TABLE `statuses` (
   `name` varchar(255) NOT NULL,
   `status` smallint(6) NOT NULL,
   `changelog` smallint(6) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 INSERT INTO `statuses` (`id`, `name`, `status`, `changelog`) VALUES
 (1, 'New', 1, 0),
@@ -291,12 +291,12 @@ INSERT INTO `statuses` (`id`, `name`, `status`, `changelog`) VALUES
 
 CREATE TABLE `subscriptions` (
   `id` bigint(20) NOT NULL,
-  `type` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL,
+  `type` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `user_id` bigint(20) NOT NULL,
   `project_id` bigint(20) NOT NULL,
   `object_id` bigint(20) NOT NULL,
   `uuid` varchar(36) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `tickets` (
   `id` bigint(20) NOT NULL,
@@ -322,7 +322,7 @@ CREATE TABLE `tickets` (
   `time_worked` varchar(255) DEFAULT NULL,
   `created_at` datetime NOT NULL,
   `updated_at` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `ticket_history` (
   `id` bigint(20) NOT NULL,
@@ -331,7 +331,7 @@ CREATE TABLE `ticket_history` (
   `changes` longtext NOT NULL,
   `comment` longtext NOT NULL,
   `created_at` datetime NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `ticket_relationships` (
   `id` bigint(20) NOT NULL,
@@ -339,13 +339,13 @@ CREATE TABLE `ticket_relationships` (
   `related_ticket_id` bigint(20) NOT NULL,
   `relation_type_id` int(11) NOT NULL DEFAULT 1,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `ticket_relation_types` (
   `id` tinyint(4) NOT NULL,
   `name` varchar(100) NOT NULL,
   `inverse_type_id` tinyint(4) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 INSERT INTO `ticket_relation_types` (`id`, `name`, `inverse_type_id`) VALUES
 (1, 'Relates to', 1),
@@ -364,7 +364,7 @@ CREATE TABLE `timeline` (
   `data` longtext DEFAULT NULL,
   `user_id` bigint(20) NOT NULL,
   `created_at` datetime NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `types` (
   `id` bigint(20) NOT NULL,
@@ -372,7 +372,7 @@ CREATE TABLE `types` (
   `bullet` varchar(10) NOT NULL,
   `changelog` smallint(6) NOT NULL DEFAULT 1,
   `template` longtext NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 INSERT INTO `types` (`id`, `name`, `bullet`, `changelog`, `template`) VALUES
 (1, 'Defect', '-', 1, ''),
@@ -384,7 +384,7 @@ CREATE TABLE `usergroups` (
   `id` bigint(20) NOT NULL,
   `name` varchar(255) NOT NULL,
   `is_admin` smallint(6) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 INSERT INTO `usergroups` (`id`, `name`, `is_admin`) VALUES
 (1, 'Administrators', 1),
@@ -404,14 +404,14 @@ CREATE TABLE `users` (
   `login_hash` varchar(255) NOT NULL DEFAULT '0',
   `api_key` varchar(255) DEFAULT NULL,
   `created_at` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `user_roles` (
   `id` int(20) UNSIGNED NOT NULL,
   `user_id` int(20) DEFAULT NULL,
   `project_id` int(20) DEFAULT NULL,
   `project_role_id` int(20) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `wiki` (
   `id` bigint(20) NOT NULL,
@@ -420,7 +420,7 @@ CREATE TABLE `wiki` (
   `slug` varchar(255) NOT NULL,
   `main` smallint(6) NOT NULL DEFAULT 0,
   `revision_id` bigint(20) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `wiki_revisions` (
   `id` bigint(20) NOT NULL,
@@ -430,7 +430,7 @@ CREATE TABLE `wiki_revisions` (
   `user_id` int(11) NOT NULL,
   `created_at` datetime NOT NULL,
   `updated_at` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
 ALTER TABLE `attachments`
