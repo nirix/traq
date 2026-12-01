@@ -234,7 +234,7 @@ class TicketManager
                 'project_id' => $ticket->project_id,
                 'owner_id'   => $ticket->id,
                 'action'     => 'ticket_closed',
-                'data'       => $ticket->status_id,
+                'data'       => $status ? $status->name : 'unknown',
                 'user_id'    => $ticket->user_id,
                 'created_at' => Time::date("Y-m-d H:i:s", time() - date("Z") + 1)
             ]))->save();
