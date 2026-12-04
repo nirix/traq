@@ -575,8 +575,8 @@ class v3x extends Base
                 tl.action,
                 tl.data,
                 s.name AS status_name
-            FROM t_timeline AS tl
-            LEFT JOIN t_statuses AS s ON tl.data = s.id
+            FROM `{$db->prefix}timeline` AS tl
+            LEFT JOIN `{$db->prefix}statuses` AS s ON tl.data = s.id
             WHERE tl.action IN ('ticket_created','ticket_started','ticket_updated','ticket_closed','ticket_reopened');");
 
         foreach ($timelineEvents as $event) {
