@@ -8,6 +8,7 @@
 				echo show_errors($user->errors);
 			endif; ?>
 			<form action="<?= Request::base('register'); ?>" method="post">
+				<?= csrf_field() ?>
 				<div class="panel">
 					<div class="panel-content">
 						<div class="form-group-row">

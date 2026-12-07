@@ -6,6 +6,7 @@
 		<h2 class="page-title"><?php echo l('edit_page'); ?></h2>
 	</div>
 	<form action="<?= Request::base($project->href('wiki/' . $slug)) ?>" method="post">
+		<?= csrf_field() ?>
 		<input type="hidden" name="_method" value="put" />
 		<?php echo show_errors($page->errors); ?>
 		<div class="tabular box">

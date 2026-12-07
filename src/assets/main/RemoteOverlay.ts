@@ -21,6 +21,7 @@
  */
 
 import Alpine from 'alpinejs'
+import { csrfFetch } from '../lib/http'
 
 declare global {
   interface Window {
@@ -86,7 +87,7 @@ function openOverlay(element: Element) {
     }
   })
 
-  fetch(fetchPath, {
+  csrfFetch(fetchPath, {
     method: 'GET',
   })
     .then((response) => response.text())

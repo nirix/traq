@@ -21,6 +21,7 @@
  */
 
 import Alpine from 'alpinejs'
+import { csrfFetch } from '../lib/http'
 
 export interface User {
   id: number
@@ -57,7 +58,7 @@ Alpine.store('auth', {
       authUrl = `${authUrl}/${project}`
     }
 
-    fetch(authUrl).then((resp) => {
+    csrfFetch(authUrl).then((resp) => {
       resp.json().then((data) => {
         this.user = data
       })

@@ -62,6 +62,8 @@ class MiscController extends Controller
 
         return new Response($view, headers: [
             'Content-Type' => 'text/javascript',
+            // This embeds the viewer's CSRF token, so it must never be cached
+            'Cache-Control' => 'private, no-store',
         ]);
     }
 

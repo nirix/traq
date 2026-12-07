@@ -15,6 +15,7 @@
 				</div>
 			<?php endif; ?>
 			<form action="<?= Request::base('login'); ?>" method="post">
+				<?= csrf_field() ?>
 				<div class="panel">
 					<div class="panel-content">
 						<?php if (isset($redirect)) : ?>

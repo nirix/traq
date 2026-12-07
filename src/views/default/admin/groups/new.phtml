@@ -3,6 +3,7 @@
 <div class="content">
 	<h3><?= l('new_group'); ?></h3>
 	<form action="<?= Request::base('admin/groups'); ?>" method="post">
+		<?= csrf_field() ?>
 		<?= show_errors($group->errors); ?>
 		<div class="panel">
 			<div class="panel-content">

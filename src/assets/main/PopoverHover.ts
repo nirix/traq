@@ -21,6 +21,7 @@
  */
 
 import Alpine from 'alpinejs'
+import { csrfFetch } from '../lib/http'
 
 Alpine.data('popoverHover', (url: string) => ({
   open: false,
@@ -52,7 +53,7 @@ Alpine.data('popoverHover', (url: string) => ({
         queryParams.set('popover', 'true')
         const newUrl = `${path}?${queryParams.toString()}`
 
-        const resp = await fetch(newUrl, {
+        const resp = await csrfFetch(newUrl, {
           signal: this.controller.signal,
         })
 

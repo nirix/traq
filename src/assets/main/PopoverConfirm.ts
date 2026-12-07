@@ -21,6 +21,7 @@
  */
 
 import Alpine from 'alpinejs'
+import { csrfFetch } from '../lib/http'
 
 Alpine.data('popoverConfirm', ({ position = 'center', message, success, remote, post, method }) => ({
   open: false,
@@ -57,7 +58,7 @@ Alpine.data('popoverConfirm', ({ position = 'center', message, success, remote, 
       if (remote) {
         this.loading = true
 
-        fetch(remote, {
+        csrfFetch(remote, {
           method: method ?? 'post',
           headers: {
             Accept: 'application/json',
@@ -85,6 +86,11 @@ Alpine.data('popoverConfirm', ({ position = 'center', message, success, remote, 
         form.setAttribute('method', 'post')
         form.setAttribute('action', post)
         form.id = 'popover-confirm-post-form'
+
+        const csrfInput = document.createElement('input')
+        csrfInput.setAttribute('name', '_csrf_token')
+        csrfInput.setAttribute('value', window.traq.csrf_token)
+        form.append(csrfInput)
 
         // set input value for _method
         if (method) {

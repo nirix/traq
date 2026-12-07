@@ -2,6 +2,7 @@
 
 <h3><?= l('edit_role'); ?></h3>
 <form action="<?= Request::base('admin/roles/' . $role->id); ?>" method="post">
+	<?= csrf_field(); ?>
 	<input type="hidden" name="_method" value="PUT">
 	<?= show_errors($role->errors); ?>
 	<div class="panel">

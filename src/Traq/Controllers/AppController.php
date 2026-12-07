@@ -32,6 +32,7 @@ use Avalon\Http\Request;
 use Avalon\Http\Response;
 use Avalon\Http\Router;
 use Avalon\Output\View;
+use Traq\Middleware\CsrfMiddleware;
 use Traq\Middleware\ProjectMiddleware;
 use Traq\Middleware\UserMiddleware;
 use Traq\Models\User;
@@ -47,6 +48,7 @@ use Traq\Models\Project;
  */
 #[UserMiddleware]
 #[ProjectMiddleware]
+#[CsrfMiddleware]
 class AppController extends Controller
 {
     public array $title = [];

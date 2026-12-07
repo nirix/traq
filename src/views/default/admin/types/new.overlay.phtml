@@ -1,5 +1,6 @@
 <h3><?= l('new_type'); ?></h3>
 <form action="<?= Request::base('admin/tickets/types'); ?>" method="post" class="overlay">
+	<?= csrf_field() ?>
 	<?= show_errors($type->errors); ?>
 	<div class="content">
 		<?= view('admin/types/_form', ['type' => $type]); ?>

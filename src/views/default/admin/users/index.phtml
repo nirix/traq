@@ -5,6 +5,7 @@
 </div>
 <div id="users">
 	<form action="<?= Request::base('/admin/users/mass_actions') ?>" method="post">
+		<?= csrf_field() ?>
 		<table class="list">
 			<thead>
 				<th class="w-4">

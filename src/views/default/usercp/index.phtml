@@ -5,6 +5,7 @@
 </div>
 <?= View::render('usercp/_nav') ?>
 <form action="<?= Request::requestUri(); ?>" method="post">
+	<?= csrf_field() ?>
 	<div class="usercp content">
 		<?= show_errors($user->errors) ?>
 

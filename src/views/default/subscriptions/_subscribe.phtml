@@ -5,6 +5,7 @@ $method = $subbed ? 'DELETE' : 'POST';
 $icon = $icon ?? false;
 ?>
 <form action="<?= Request::base($object->href($subunsub)) ?>" method="post" class="inline">
+    <?= csrf_field() ?>
     <input type="hidden" name="_method" value="<?= $method ?>">
     <button type="submit" class="<?= $icon ? 'btn-secondary btn-soft btn-sm' : 'btn-link' ?>" title="<?= $icon ? l($subunsub) : '' ?>">
         <?php if ($icon) : ?>

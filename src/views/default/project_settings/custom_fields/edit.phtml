@@ -7,6 +7,7 @@
 <div class="content">
 	<h3><?php echo l('edit_field'); ?></h3>
 	<form action="<?= Request::base($project->href('settings/custom_fields/' . $field->id)) ?>" method="post">
+		<?= csrf_field() ?>
 		<input type="hidden" name="_method" value="put" />
 		<?php echo show_errors($field->errors); ?>
 		<div class="tabular box">

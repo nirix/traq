@@ -6,7 +6,8 @@
 		<h2 class="page-title"><?php echo l('new_page'); ?></h2>
 	</div>
 	<form action="<?= Request::base($project->href('wiki')) ?>" method="post">
-		<?php echo show_errors($page->errors); ?>
+		<?= csrf_field() ?>
+		<?= show_errors($page->errors) ?>
 		<div class="tabular box">
 			<?php echo View::render('wiki/_form', array('page' => $page)); ?>
 		</div>

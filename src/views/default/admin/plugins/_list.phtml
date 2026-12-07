@@ -15,6 +15,7 @@
 					<div class="btn-group justify-end">
 						<?php if ($plugin['installed'] && $plugin['enabled']) : ?>
 							<form action="<?= Request::base("/admin/plugins/{$plugin['file']}/disable") ?>" method="post" class="inline">
+								<?= csrf_field() ?>
 								<input type="hidden" name="_method" value="delete" />
 								<button type="submit" class="btn-warning btn-soft btn-sm" title="<?= l('disable') ?>">
 									<i class="fas fa-fw fa-plug-circle-minus"></i>
@@ -23,6 +24,7 @@
 							</form>
 						<?php elseif ($plugin['installed'] && !$plugin['enabled']) : ?>
 							<form action="<?= Request::base("/admin/plugins/{$plugin['file']}/enable") ?>" method="post" class="inline">
+								<?= csrf_field() ?>
 								<input type="hidden" name="_method" value="post" />
 								<button type="submit" class="btn-success btn-soft btn-sm" title="<?= l('enable') ?>">
 									<i class="fas fa-fw fa-plug-circle-plus"></i>
@@ -33,6 +35,7 @@
 
 						<?php if ($plugin['installed']) : ?>
 							<form action="<?= Request::base("/admin/plugins/{$plugin['file']}/uninstall") ?>" method="post" class="inline">
+								<?= csrf_field() ?>
 								<input type="hidden" name="_method" value="delete" />
 								<button type="submit" class="btn-danger btn-soft btn-sm" title="<?= l('uninstall') ?>">
 									<i class="fas fa-fw fa-plug-circle-xmark"></i>
@@ -41,6 +44,7 @@
 							</form>
 						<?php else : ?>
 							<form action="<?= Request::base("/admin/plugins/{$plugin['file']}/install") ?>" method="post" class="inline">
+								<?= csrf_field() ?>
 								<input type="hidden" name="_method" value="post" />
 								<button type="submit" class="btn-success btn-soft btn-sm" title="<?= l('install') ?>">
 									<i class="fas fa-fw fa-plug-circle-xmark"></i>

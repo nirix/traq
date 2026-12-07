@@ -22,6 +22,7 @@
 
 import Alpine from 'alpinejs'
 import type EasyMDE from 'easymde'
+import { csrfFetch } from '../lib/http'
 
 type TicketTemplatesType = {
   ['mde-instance']?: string
@@ -42,7 +43,7 @@ Alpine.directive('ticket-template', (el, { expression }, { evaluate }) => {
         return
       }
 
-      fetch(window.traq.base + 'api/types/' + (el as HTMLInputElement).value).then((resp) => {
+      csrfFetch(window.traq.base + 'api/types/' + (el as HTMLInputElement).value).then((resp) => {
         resp.json().then((data) => {
           mde.value(data.template)
         })

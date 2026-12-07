@@ -21,6 +21,7 @@
  */
 
 import Alpine from 'alpinejs'
+import { csrfFetch } from '../lib/http'
 
 Alpine.data('remote', ({ target, method, onSuccess }: { target?: string; method?: string; onSuccess: (resp: unknown, el: HTMLElement) => void }) => ({
   init() {
@@ -37,7 +38,7 @@ Alpine.data('remote', ({ target, method, onSuccess }: { target?: string; method?
     }
 
     // Use fetch to get the response
-    fetch(url, {
+    csrfFetch(url, {
       method: method ?? 'POST',
       headers: {
         Accept: 'application/json',

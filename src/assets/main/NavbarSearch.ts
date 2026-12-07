@@ -22,6 +22,7 @@
 
 import Alpine from 'alpinejs'
 import type { TicketInterface, MilestoneInterface } from '../interfaces'
+import { csrfFetch } from '../lib/http'
 
 Alpine.data('navbarSearch', () => ({
   open: false,
@@ -40,7 +41,7 @@ Alpine.data('navbarSearch', () => ({
       project: window.traq.project_slug,
     }
 
-    fetch(`${window.traq.base}api/search`, {
+    csrfFetch(`${window.traq.base}api/search`, {
       method: 'POST',
       body: JSON.stringify(data),
     }).then((resp) => {

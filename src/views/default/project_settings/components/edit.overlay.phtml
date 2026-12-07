@@ -1,5 +1,6 @@
 <h3><?= l('edit_component'); ?></h3>
 <form action="<?= Request::base($project->href('settings/components/' . $component->id)) ?>" method="post" class="overlay_thin">
+	<?= csrf_field() ?>
 	<input type="hidden" name="_method" value="put" />
 	<?= show_errors($component->errors); ?>
 	<div class="content">

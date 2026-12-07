@@ -1,5 +1,6 @@
 <h3><?= l('edit_field'); ?></h3>
 <form action="<?= Request::base($project->href('settings/custom_fields/' . $field->id)) ?>" method="post" class="overlay">
+	<?= csrf_field() ?>
 	<input type="hidden" name="_method" value="put" />
 	<?= show_errors($field->errors); ?>
 	<div class="content">

@@ -22,6 +22,7 @@
 
 import Alpine from 'alpinejs'
 import type { TicketInterface } from './../interfaces'
+import { csrfFetch } from '../lib/http'
 interface RelatedTicket {
   id: number
   ticket_id: number
@@ -63,7 +64,7 @@ Alpine.data('relatedTickets', ({ ticketId, canEdit }: { ticketId: number; canEdi
   init() {
     this.url = window.traq.base + window.traq.project_slug + '/tickets/' + this.ticketId + '/related-tickets'
 
-    fetch(this.url)
+    csrfFetch(this.url)
       .then((response) => response.json())
       .then((data) => {
         this.relationTypes = data.relation_types
@@ -86,7 +87,7 @@ Alpine.data('relatedTickets', ({ ticketId, canEdit }: { ticketId: number; canEdi
   },
 
   save() {
-    fetch(this.url, {
+    csrfFetch(this.url, {
       method: 'POST',
       body: JSON.stringify({
         related_tickets: this.relatedTickets,
@@ -118,7 +119,7 @@ Alpine.data('relatedTickets', ({ ticketId, canEdit }: { ticketId: number; canEdi
   },
 
   searchTicket(element: HTMLInputElement) {
-    fetch(window.traq.base + window.traq.project_slug + '/tickets.json?q=' + this.newRelation.summary)
+    csrfFetch(window.traq.base + window.traq.project_slug + '/tickets.json?q=' + this.newRelation.summary)
       .then((response) => response.json())
       .then((data) => {
         // Filter out tickets already in relatedTickets

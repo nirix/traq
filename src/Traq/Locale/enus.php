@@ -565,6 +565,12 @@ class enUS extends Locale
                     'message' => "You don't have permission to access this page."
                 ),
 
+                // Invalid/missing CSRF token
+                'invalid_csrf' => array(
+                    'title'   => "Something went wrong",
+                    'message' => "Your session has expired or the page was open for too long. Please refresh the page and try again."
+                ),
+
                 // Tickets
                 'tickets' => array(
                     'summary_blank'     => "Summary cannot be blank",

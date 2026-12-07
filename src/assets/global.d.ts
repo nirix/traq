@@ -30,6 +30,7 @@ declare global {
     traq: {
       base: string
       project_slug: string
+      csrf_token: string
     }
     language: {
       [key: string]: string

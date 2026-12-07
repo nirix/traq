@@ -3,6 +3,7 @@
 <div class="content">
 	<h3><?= l('new_project'); ?></h3>
 	<form action="<?= Request::base('admin/projects') ?>" method="post">
+		<?= csrf_field(); ?>
 		<?php echo show_errors($proj->errors); ?>
 		<div class="tabular box">
 			<?= view('project_settings/options/_form', ['proj' => $proj]); ?>

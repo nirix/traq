@@ -8,7 +8,8 @@ extendView('layouts/default.phtml');
 <div class="content">
 	<h2 class="page-title"><?php echo l('move_ticket') ?></h2>
 	<form action="" method="post" id="move_ticket">
-		<input type="hidden" name="step" value="<?php echo $next_step ?>">
+		<?= csrf_field() ?>
+		<input type="hidden" name="step" value="<?= $next_step ?>">
 		<div class="tabular box">
 			<div class="group">
 				<label><?php echo l('ticket') ?></label>

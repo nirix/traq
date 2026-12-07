@@ -23,6 +23,7 @@
 				<?php endif; ?>
 				<td>
 					<form action="<?= Request::base($sub->object()->href('unsubscribe')) ?>" method="post" class="inline">
+						<?= csrf_field() ?>
 						<input type="hidden" name="_method" value="DELETE">
 						<button type="submit" class="btn-link"><?= l('unsubscribe') ?></button>
 					</form>

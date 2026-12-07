@@ -1,5 +1,6 @@
 <h3><?= l('edit_severity'); ?></h3>
 <form action="<?= Request::uri(); ?>" method="post" class="overlay">
+	<?= csrf_field() ?>
 	<?= show_errors($severity->errors); ?>
 	<div class="content">
 		<?= view('admin/severities/_form', ['severity' => $severity]); ?>

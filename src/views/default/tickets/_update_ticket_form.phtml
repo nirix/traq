@@ -4,6 +4,7 @@
 
 		<?= show_errors($ticket->errors) ?>
 		<form action="<?= Request::base($ticket->href()) ?>" method="post" id="update_tickets" enctype="multipart/form-data">
+			<?= csrf_field() ?>
 			<input type="hidden" name="_method" value="PUT">
 			<div class="panel">
 				<?php if (currentUser()->permission($project->id, 'comment_on_tickets')) : ?>

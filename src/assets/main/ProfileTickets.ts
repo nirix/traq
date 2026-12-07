@@ -22,6 +22,7 @@
 
 import Alpine from 'alpinejs'
 import type { ComponentInterface, MilestoneInterface, StatusInterface, TicketInterface, TypeInterface } from '../interfaces'
+import { csrfFetch } from '../lib/http'
 
 Alpine.data('profileTickets', ({ userName, projectSlug }) => ({
   userName: userName,
@@ -50,10 +51,10 @@ Alpine.data('profileTickets', ({ userName, projectSlug }) => ({
     this.getTickets()
 
     Promise.all([
-      fetch(window.traq.base + 'api/types').then((response) => response.json()),
-      fetch(window.traq.base + 'api/statuses').then((response) => response.json()),
-      fetch(window.traq.base + 'api/' + projectSlug + '/components').then((response) => response.json()),
-      fetch(window.traq.base + projectSlug + '/roadmap/all.json?sort=display_order.DESC').then((response) => response.json()),
+      csrfFetch(window.traq.base + 'api/types').then((response) => response.json()),
+      csrfFetch(window.traq.base + 'api/statuses').then((response) => response.json()),
+      csrfFetch(window.traq.base + 'api/' + projectSlug + '/components').then((response) => response.json()),
+      csrfFetch(window.traq.base + projectSlug + '/roadmap/all.json?sort=display_order.DESC').then((response) => response.json()),
     ]).then(([types, statuses, components, milestones]) => {
       this.filterData.types = types
       this.filterData.statuses = statuses
@@ -101,7 +102,7 @@ Alpine.data('profileTickets', ({ userName, projectSlug }) => ({
       url += '&component=' + this.filters.component.join(',')
     }
 
-    return fetch(url)
+    return csrfFetch(url)
       .then((response) => response.json())
       .then((data) => {
         this.tickets = data.tickets

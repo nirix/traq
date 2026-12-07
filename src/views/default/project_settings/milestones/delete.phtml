@@ -8,6 +8,7 @@
 	<div class="push-6 span-11">
 		<h3><?php echo l('delete_milestone'); ?></h3>
 		<form action="<?= Request::base($project->href('settings/milestones/' . $milestone->id)) ?>" method="post">
+			<?= csrf_field() ?>
 			<input type="hidden" name="_method" value="delete" />
 			<div class="notice">
 				<?php echo l('warnings.delete_milestone'); ?>

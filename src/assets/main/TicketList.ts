@@ -22,6 +22,7 @@
 
 import Alpine from 'alpinejs'
 import type { CustomFieldInterface, FilterInterface, TicketInterface } from './../interfaces'
+import { csrfFetch } from '../lib/http'
 
 interface FilterOption {
   label?: string
@@ -146,13 +147,13 @@ Alpine.data('ticketList', () => ({
     const customFieldsUrl = window.traq.base + 'api/' + window.traq.project_slug + '/custom-fields'
 
     Promise.all([
-      fetch(roadmapUrl).then((response) => response.json()),
-      fetch(statusesUrl).then((response) => response.json()),
-      fetch(prioritiesUrl).then((response) => response.json()),
-      fetch(componentsUrl).then((response) => response.json()),
-      fetch(typesUrl).then((response) => response.json()),
-      fetch(membersUrl).then((response) => response.json()),
-      fetch(customFieldsUrl).then((response) => response.json()),
+      csrfFetch(roadmapUrl).then((response) => response.json()),
+      csrfFetch(statusesUrl).then((response) => response.json()),
+      csrfFetch(prioritiesUrl).then((response) => response.json()),
+      csrfFetch(componentsUrl).then((response) => response.json()),
+      csrfFetch(typesUrl).then((response) => response.json()),
+      csrfFetch(membersUrl).then((response) => response.json()),
+      csrfFetch(customFieldsUrl).then((response) => response.json()),
     ]).then(([roadmap, statuses, priorities, components, ticketTypes, members, customFields]) => {
       this.filterData.milestones =
         roadmap.map((data: Record<string, unknown>) => ({
@@ -330,7 +331,7 @@ Alpine.data('ticketList', () => ({
 
   fetchTickets() {
     this.isLoading = true
-    fetch(this.fetchUrl())
+    csrfFetch(this.fetchUrl())
       .then((response) => response.json())
       .then((data) => {
         this.tickets = data.tickets
@@ -488,7 +489,7 @@ Alpine.data('ticketList', () => ({
     formData.append('assigned_to', this.massActions.assignee)
 
     // Update tickets
-    fetch(massActionsUrl, {
+    csrfFetch(massActionsUrl, {
       method: 'POST',
       body: formData,
       headers: {

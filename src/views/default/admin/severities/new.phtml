@@ -3,6 +3,7 @@
 <div class="content">
 	<h3><?= l('new_severity'); ?></h3>
 	<form action="<?= Request::base('admin/severities'); ?>" method="post">
+		<?= csrf_field() ?>
 		<?= show_errors($severity->errors); ?>
 		<div class="panel">
 			<div class="panel-content">

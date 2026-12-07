@@ -7,6 +7,7 @@
 <div class="content">
 	<h3><?= l('new_milestone'); ?></h3>
 	<form action="<?= Request::requestUri(); ?>" method="post">
+		<?= csrf_field() ?>
 		<?= show_errors($milestone->errors); ?>
 		<div class="tabular box">
 			<?= view('project_settings/milestones/_form.phtml', ['milestone' => $milestone]); ?>

@@ -1,5 +1,6 @@
 <h3><?= l('edit_user'); ?></h3>
 <form action="<?= Request::base('admin/users/' . $user->id); ?>" method="post" class="overlay">
+	<?= csrf_field() ?>
 	<input type="hidden" name="_method" value="PUT">
 	<?php echo show_errors($user->errors); ?>
 	<div class="content">

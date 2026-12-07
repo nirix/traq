@@ -22,6 +22,7 @@
 
 import Alpine from 'alpinejs'
 import { sanitiseHtml } from './sanitiseHtml'
+import { csrfFetch } from '../lib/http'
 
 interface IRemoteMDEStore {
   saving: boolean
@@ -66,7 +67,7 @@ Alpine.data(
       save() {
         this.saving = true
 
-        fetch(url, {
+        csrfFetch(url, {
           method: 'POST',
           headers: {
             Accept: 'application/json',

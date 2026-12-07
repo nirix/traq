@@ -6,6 +6,7 @@
 <?= View::render('admin/settings/_nav'); ?>
 <div class="content">
 	<form action="<?= Request::requestUri(); ?>" method="post">
+		<?= csrf_field() ?>
 		<?php if (isset($errors)) {
 			show_errors($errors);
 		} ?>

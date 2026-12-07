@@ -1,5 +1,6 @@
 <h3><?= l('new_component'); ?></h3>
 <form action="<?= Request::base($project->href('settings/components')) ?>" method="post" class="overlay_thin">
+	<?= csrf_field() ?>
 	<?= show_errors($component->errors); ?>
 	<div class="content">
 		<?= view('project_settings/components/_form', [

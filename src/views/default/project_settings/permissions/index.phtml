@@ -5,6 +5,7 @@
 </div>
 <?= View::render('project_settings/_nav'); ?>
 <form action="<?= Request::requestUri(); ?>" method="post">
+	<?= csrf_field() ?>
 	<table class="permissions list">
 		<thead>
 			<tr>

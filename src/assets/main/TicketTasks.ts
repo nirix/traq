@@ -21,6 +21,7 @@
  */
 
 import Alpine from 'alpinejs'
+import { csrfFetch } from '../lib/http'
 
 type TicketTasksType = {
   url: string
@@ -49,7 +50,7 @@ Alpine.data(
 
         this.saving[id] = true
 
-        fetch(url + '/' + id, {
+        csrfFetch(url + '/' + id, {
           method: 'POST',
         })
           .then(() => {

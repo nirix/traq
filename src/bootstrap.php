@@ -76,6 +76,7 @@ require DOCROOT . '/src/Traq/Helpers/ui.php';
 require DOCROOT . '/src/Traq/Helpers/formatting.php';
 require DOCROOT . '/src/Traq/Helpers/time_ago.php';
 require DOCROOT . '/src/Traq/Helpers/errors.php';
+require DOCROOT . '/src/Traq/Helpers/csrf.php';
 require DOCROOT . '/src/Traq/Helpers/subscriptions.php';
 require DOCROOT . '/src/Traq/Helpers/tickets.php';
 

@@ -22,6 +22,7 @@
 // The main Traq object
 var traq = {
   base: '/',
+  csrf_token: '',
   toggleCustomFieldsVisibility: function () {
     const typeId = document.querySelector('#type').value
     const customFields = document.querySelectorAll('.custom-field')

@@ -422,11 +422,17 @@ function sessionCookieParams(int $expires): array
 function setSessionCookie(string $loginHash): void
 {
     setcookie('_traq', $loginHash, sessionCookieParams(time() + (60 * 60 * 24 * 30)));
+
+    // The authenticated user changed, so the CSRF token shouldn't carry over.
+    regenerate_csrf_token();
 }
 
 function clearSessionCookie(): void
 {
     setcookie('_traq', '', sessionCookieParams(time() - 3600));
+
+    // The authenticated user changed, so the CSRF token shouldn't carry over.
+    regenerate_csrf_token();
 }
 
 /**
